@@ -1,0 +1,7 @@
+{
+  "name": "VoxBuild AI - Voice Agent SaaS",
+  "description": "A cutting-edge SaaS dashboard for building, testing, and deploying hyper-realistic voice agents powered by Gemini AI.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
