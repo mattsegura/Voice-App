@@ -3,7 +3,8 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION } from '../constants';
 // FIX: Added 'Plus' to the imports to resolve "Cannot find name 'Plus'"
-import { LogOut, Search, Bell, User, Plus } from 'lucide-react';
+import { LogOut, Search, Bell, User, Plus, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -11,11 +12,12 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="flex min-h-screen bg-gray-950 text-gray-100 overflow-hidden">
+    <div className="flex min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 overflow-hidden transition-colors">
       {/* Sidebar */}
-      <aside className="w-64 glass border-r border-gray-800 flex flex-col hidden md:flex">
+      <aside className="w-64 glass border-r border-gray-200 dark:border-gray-800 flex flex-col hidden md:flex bg-gray-50/80 dark:bg-gray-900/70">
         <div className="p-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
@@ -37,7 +39,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
                   isActive 
                     ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' 
-                    : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
                 <span className={isActive ? 'text-white' : 'group-hover:text-indigo-400 transition-colors'}>
@@ -49,8 +51,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           })}
         </nav>
 
-        <div className="p-4 border-t border-gray-800">
-          <div className="bg-gray-900/50 rounded-2xl p-4 border border-gray-800">
+        <div className="p-4 border-t border-gray-200 dark:border-gray-800">
+          <div className="bg-white dark:bg-gray-900/50 rounded-2xl p-4 border border-gray-200 dark:border-gray-800">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold">
                 JD
@@ -60,7 +62,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <p className="text-xs text-gray-500 truncate">Pro Account</p>
               </div>
             </div>
-            <button className="w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-colors">
+            <button className="w-full flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
               <LogOut className="w-4 h-4" /> Sign Out
             </button>
           </div>
@@ -68,24 +70,31 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col min-h-0 bg-gray-950 relative">
+      <main className="flex-1 flex flex-col min-h-0 bg-gray-50 dark:bg-gray-950 relative">
         {/* Header */}
-        <header className="h-20 glass border-b border-gray-800 flex items-center justify-between px-8 z-20">
-          <div className="flex items-center gap-4 bg-gray-900/50 border border-gray-800 rounded-full px-4 py-2 w-96">
+        <header className="h-20 glass border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-8 z-20 bg-white/80 dark:bg-gray-900/70">
+          <div className="flex items-center gap-4 bg-gray-100 dark:bg-gray-900/50 border border-gray-300 dark:border-gray-800 rounded-full px-4 py-2 w-96">
             <Search className="w-4 h-4 text-gray-500" />
             <input 
               type="text" 
               placeholder="Search agents or logs..." 
-              className="bg-transparent border-none outline-none text-sm text-gray-200 w-full placeholder:text-gray-600"
+              className="bg-transparent border-none outline-none text-sm text-gray-900 dark:text-gray-200 w-full placeholder:text-gray-500 dark:placeholder:text-gray-600"
             />
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-800 text-gray-400 transition-colors relative">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-indigo-500 rounded-full border-2 border-gray-950"></span>
+            <button 
+              onClick={toggleTheme}
+              className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors"
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
-            <div className="h-8 w-px bg-gray-800 mx-2"></div>
+            <button className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors relative">
+              <Bell className="w-5 h-5" />
+              <span className="absolute top-2 right-2 w-2 h-2 bg-indigo-500 rounded-full border-2 border-white dark:border-gray-950"></span>
+            </button>
+            <div className="h-8 w-px bg-gray-300 dark:bg-gray-800 mx-2"></div>
             <button className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-semibold shadow-lg shadow-indigo-600/20 transition-all active:scale-95">
               <Plus className="w-5 h-5" /> Create Agent
             </button>
@@ -98,8 +107,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         </div>
 
         {/* Decorative elements */}
-        <div className="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none"></div>
-        <div className="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-purple-600/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="fixed top-[-10%] right-[-10%] w-[40%] h-[40%] bg-indigo-600/5 dark:bg-indigo-600/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-purple-600/5 dark:bg-purple-600/5 rounded-full blur-[100px] pointer-events-none"></div>
       </main>
     </div>
   );

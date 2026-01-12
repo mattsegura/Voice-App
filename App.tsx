@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { ThemeProvider } from './contexts/ThemeContext';
 import Layout from './components/Layout';
 import LoadingScreen from './components/LoadingScreen';
 import Dashboard from './pages/Dashboard';
@@ -23,18 +24,20 @@ const App: React.FC = () => {
   }
 
   return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/agents" element={<AgentBuilder />} />
-          <Route path="/playground" element={<Playground />} />
-          <Route path="/analytics" element={<div className="p-8 text-center text-gray-500">Analytics Module (Coming Soon)</div>} />
-          <Route path="/settings" element={<div className="p-8 text-center text-gray-500">Settings Module (Coming Soon)</div>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Layout>
-    </Router>
+    <ThemeProvider>
+      <Router>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/agents" element={<AgentBuilder />} />
+            <Route path="/playground" element={<Playground />} />
+            <Route path="/analytics" element={<div className="p-8 text-center text-gray-500 dark:text-gray-500">Analytics Module (Coming Soon)</div>} />
+            <Route path="/settings" element={<div className="p-8 text-center text-gray-500 dark:text-gray-500">Settings Module (Coming Soon)</div>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+      </Router>
+    </ThemeProvider>
   );
 };
 

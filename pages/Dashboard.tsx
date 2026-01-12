@@ -20,17 +20,17 @@ const DATA = [
 const StatCard: React.FC<{ title: string; value: string; trend: string; icon: React.ReactNode; color: string }> = ({ 
   title, value, trend, icon, color 
 }) => (
-  <div className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-gray-700 transition-all group">
+  <div className="bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 hover:border-gray-300 dark:hover:border-gray-700 transition-all group shadow-sm dark:shadow-none">
     <div className="flex justify-between items-start mb-4">
       <div className={`p-3 rounded-xl ${color} bg-opacity-10 text-opacity-100 flex items-center justify-center`}>
         {icon}
       </div>
-      <span className="flex items-center gap-1 text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-lg">
+      <span className="flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-400/10 px-2 py-1 rounded-lg">
         <TrendingUp className="w-3 h-3" /> {trend}
       </span>
     </div>
-    <h3 className="text-gray-400 text-sm font-medium mb-1">{title}</h3>
-    <p className="text-3xl font-bold font-heading">{value}</p>
+    <h3 className="text-gray-600 dark:text-gray-400 text-sm font-medium mb-1">{title}</h3>
+    <p className="text-3xl font-bold font-heading text-gray-900 dark:text-white">{value}</p>
   </div>
 );
 
@@ -38,10 +38,10 @@ const Dashboard: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <header>
-        <h1 className="text-4xl font-heading font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+        <h1 className="text-4xl font-heading font-extrabold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
           Executive Overview
         </h1>
-        <p className="text-gray-500 font-medium">Monitoring your 12 active voice agents across 3 regions.</p>
+        <p className="text-gray-600 dark:text-gray-500 font-medium">Monitoring your 12 active voice agents across 3 regions.</p>
       </header>
 
       {/* Stats Grid */}
@@ -78,13 +78,13 @@ const Dashboard: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Chart */}
-        <div className="lg:col-span-2 bg-gray-900/40 border border-gray-800 rounded-3xl p-8">
+        <div className="lg:col-span-2 bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-xl font-heading font-bold">Usage Trends</h2>
-              <p className="text-sm text-gray-500">Volume of voice interactions processed daily.</p>
+              <h2 className="text-xl font-heading font-bold text-gray-900 dark:text-white">Usage Trends</h2>
+              <p className="text-sm text-gray-600 dark:text-gray-500">Volume of voice interactions processed daily.</p>
             </div>
-            <select className="bg-gray-800 border-none rounded-lg px-3 py-1.5 text-xs font-semibold outline-none ring-1 ring-gray-700">
+            <select className="bg-gray-100 dark:bg-gray-800 border-none rounded-lg px-3 py-1.5 text-xs font-semibold outline-none ring-1 ring-gray-300 dark:ring-gray-700 text-gray-900 dark:text-white">
               <option>Last 7 Days</option>
               <option>Last 30 Days</option>
             </select>
@@ -98,12 +98,12 @@ const Dashboard: React.FC = () => {
                     <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1f2937" />
-                <XAxis dataKey="name" stroke="#6b7280" fontSize={12} tickLine={false} axisLine={false} dy={10} />
-                <YAxis stroke="#6b7280" fontSize={12} tickLine={false} axisLine={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-gray-300 dark:text-gray-700" />
+                <XAxis dataKey="name" stroke="currentColor" className="text-gray-600 dark:text-gray-400" fontSize={12} tickLine={false} axisLine={false} dy={10} />
+                <YAxis stroke="currentColor" className="text-gray-600 dark:text-gray-400" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#111827', borderColor: '#374151', borderRadius: '12px' }}
-                  itemStyle={{ color: '#f3f4f6' }}
+                  contentStyle={{ backgroundColor: 'var(--tooltip-bg)', borderColor: 'var(--tooltip-border)', borderRadius: '12px' }}
+                  itemStyle={{ color: 'var(--tooltip-text)' }}
                 />
                 <Area type="monotone" dataKey="calls" stroke="#6366f1" strokeWidth={3} fillOpacity={1} fill="url(#colorCalls)" />
               </AreaChart>
@@ -112,33 +112,33 @@ const Dashboard: React.FC = () => {
         </div>
 
         {/* Recent Agents */}
-        <div className="bg-gray-900/40 border border-gray-800 rounded-3xl p-8 flex flex-col">
+        <div className="bg-white dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 flex flex-col shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-xl font-heading font-bold">Top Agents</h2>
-            <button className="text-indigo-400 text-xs font-bold hover:underline">View All</button>
+            <h2 className="text-xl font-heading font-bold text-gray-900 dark:text-white">Top Agents</h2>
+            <button className="text-indigo-600 dark:text-indigo-400 text-xs font-bold hover:underline">View All</button>
           </div>
           <div className="space-y-6 flex-1">
             {MOCK_AGENTS.map((agent) => (
-              <div key={agent.id} className="flex items-center justify-between p-3 rounded-2xl hover:bg-gray-800/50 transition-colors border border-transparent hover:border-gray-800 group">
+              <div key={agent.id} className="flex items-center justify-between p-3 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800/50 transition-colors border border-transparent hover:border-gray-200 dark:hover:border-gray-800 group">
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg ${
-                    agent.status === 'active' ? 'bg-indigo-500/10 text-indigo-400' : 'bg-gray-800 text-gray-500'
+                    agent.status === 'active' ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400' : 'bg-gray-200 dark:bg-gray-800 text-gray-500'
                   }`}>
                     {agent.name.charAt(0)}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-sm group-hover:text-indigo-400 transition-colors">{agent.name}</h4>
+                    <h4 className="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{agent.name}</h4>
                     <p className="text-xs text-gray-500">{agent.voice} voice</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-bold">{(Math.random() * 1000).toFixed(0)}</p>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white">{(Math.random() * 1000).toFixed(0)}</p>
                   <p className="text-[10px] text-gray-500 uppercase tracking-wider font-bold">calls</p>
                 </div>
               </div>
             ))}
           </div>
-          <button className="mt-8 w-full py-3 bg-gray-800 hover:bg-gray-700 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2">
+          <button className="mt-8 w-full py-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 text-gray-900 dark:text-white">
             Build New Agent <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>

@@ -10,30 +10,65 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --tooltip-bg: #ffffff;
+            --tooltip-border: #e5e7eb;
+            --tooltip-text: #111827;
+        }
+        
+        .dark {
+            --tooltip-bg: #111827;
+            --tooltip-border: #374151;
+            --tooltip-text: #f3f4f6;
+        }
+        
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #030712;
-            color: #f9fafb;
             margin: 0;
             overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
         }
+        
+        body.light {
+            background-color: #ffffff;
+            color: #111827;
+        }
+        
+        body.dark {
+            background-color: #030712;
+            color: #f9fafb;
+        }
+        
         .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        /* Custom Scrollbar */
+        
+        /* Custom Scrollbar - Light Mode */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #030712;
+            background: #f3f4f6;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1f2937;
+            background: #d1d5db;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+        
+        /* Custom Scrollbar - Dark Mode */
+        .dark ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
             background: #374151;
         }
+        
         /* Animation keyframes */
         @keyframes float {
             0% { transform: translateY(0px); }
@@ -43,7 +78,16 @@
         .animate-float {
             animation: float 3s ease-in-out infinite;
         }
+        
+        /* Glass effect - Light Mode */
         .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Glass effect - Dark Mode */
+        .dark .glass {
             background: rgba(17, 24, 39, 0.7);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
