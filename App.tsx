@@ -6,6 +6,7 @@ import LoadingScreen from './components/LoadingScreen';
 import Dashboard from './pages/Dashboard';
 import Playground from './pages/Playground';
 import AgentBuilder from './pages/AgentBuilder';
+import { ThemeProvider } from './contexts/ThemeContext';
 
 const App: React.FC = () => {
   const [isInitializing, setIsInitializing] = useState(true);
@@ -19,22 +20,28 @@ const App: React.FC = () => {
   }, []);
 
   if (isInitializing) {
-    return <LoadingScreen />;
+    return (
+      <ThemeProvider>
+        <LoadingScreen />
+      </ThemeProvider>
+    );
   }
 
   return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/agents" element={<AgentBuilder />} />
-          <Route path="/playground" element={<Playground />} />
-          <Route path="/analytics" element={<div className="p-8 text-center text-gray-500">Analytics Module (Coming Soon)</div>} />
-          <Route path="/settings" element={<div className="p-8 text-center text-gray-500">Settings Module (Coming Soon)</div>} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Layout>
-    </Router>
+    <ThemeProvider>
+      <Router>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/agents" element={<AgentBuilder />} />
+            <Route path="/playground" element={<Playground />} />
+            <Route path="/analytics" element={<div className="p-8 text-center text-gray-500 dark:text-gray-500 text-gray-600">Analytics Module (Coming Soon)</div>} />
+            <Route path="/settings" element={<div className="p-8 text-center text-gray-500 dark:text-gray-500 text-gray-600">Settings Module (Coming Soon)</div>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+      </Router>
+    </ThemeProvider>
   );
 };
 

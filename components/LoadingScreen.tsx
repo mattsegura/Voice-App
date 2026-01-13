@@ -3,7 +3,7 @@ import React from 'react';
 
 const LoadingScreen: React.FC = () => {
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gray-950 overflow-hidden">
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gray-950 dark:bg-gray-950 bg-white overflow-hidden">
       <div className="relative w-64 h-64 flex items-center justify-center">
         {/* Pulsing rings */}
         <div className="absolute inset-0 border-4 border-indigo-500/20 rounded-full animate-ping"></div>
@@ -17,7 +17,7 @@ const LoadingScreen: React.FC = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
             </svg>
           </div>
-          <h2 className="mt-6 font-heading text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500">
+          <h2 className="mt-6 font-heading text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white dark:from-white from-gray-900 to-gray-500 dark:to-gray-500 to-gray-600">
             VoxBuild AI
           </h2>
           <p className="mt-2 text-indigo-400 text-sm font-medium tracking-widest uppercase">Initializing Canvas...</p>

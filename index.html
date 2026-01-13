@@ -12,27 +12,39 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #030712;
-            color: #f9fafb;
             margin: 0;
             overflow-x: hidden;
         }
         .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
+        /* Custom Scrollbar - Dark Mode */
+        .dark ::-webkit-scrollbar {
             width: 8px;
         }
-        ::-webkit-scrollbar-track {
+        .dark ::-webkit-scrollbar-track {
             background: #030712;
         }
-        ::-webkit-scrollbar-thumb {
+        .dark ::-webkit-scrollbar-thumb {
             background: #1f2937;
             border-radius: 4px;
         }
-        ::-webkit-scrollbar-thumb:hover {
+        .dark ::-webkit-scrollbar-thumb:hover {
             background: #374151;
+        }
+        /* Custom Scrollbar - Light Mode */
+        .light ::-webkit-scrollbar {
+            width: 8px;
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f9fafb;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+        .light ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
         }
         /* Animation keyframes */
         @keyframes float {
@@ -43,10 +55,17 @@
         .animate-float {
             animation: float 3s ease-in-out infinite;
         }
-        .glass {
+        /* Glass effect - Dark Mode */
+        .dark .glass {
             background: rgba(17, 24, 39, 0.7);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Glass effect - Light Mode */
+        .light .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
         }
     </style>
 <script type="importmap">
