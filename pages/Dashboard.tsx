@@ -1,10 +1,9 @@
 
 import React from 'react';
-import { 
-  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  BarChart, Bar, Cell
+import {
+  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from 'recharts';
-import { Mic, Zap, Clock, TrendingUp, MoreHorizontal, ArrowUpRight } from 'lucide-react';
+import { Mic, Zap, Clock, TrendingUp, ArrowUpRight } from 'lucide-react';
 import { MOCK_AGENTS } from '../constants';
 
 const DATA = [
