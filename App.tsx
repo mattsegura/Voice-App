@@ -1,26 +1,21 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import LoadingScreen from './components/LoadingScreen';
-import Dashboard from './pages/Dashboard';
-import Playground from './pages/Playground';
-import AgentBuilder from './pages/AgentBuilder';
+
+// Lazy load page components for code splitting
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Playground = lazy(() => import('./pages/Playground'));
+const AgentBuilder = lazy(() => import('./pages/AgentBuilder'));
 
 const App: React.FC = () => {
   const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
-    // Simulate initial asset loading/SDK initialization
-    const timer = setTimeout(() => {
-      setIsInitializing(false);
-    }, 2000);
-    return () => clearTimeout(timer);
+    // Quick initialization check - remove artificial delay
+    setIsInitializing(false);
   }, []);
-
-  if (isInitializing) {
-    return <LoadingScreen />;
-  }
 
   return (
     <Router>
